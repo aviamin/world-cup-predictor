@@ -1,11 +1,11 @@
-# 2026 FIFA World Cup Predictor
+# World Cup Predictor
 
 ![Python](https://img.shields.io/badge/Python-3.10-blue?logo=python&logoColor=white)
 ![License](https://img.shields.io/badge/License-MIT-green)
 
-A machine learning pipeline that predicts the 2026 FIFA World Cup using 150+ years of international match history.
+Forecasting the 2026 FIFA World Cup from 150+ years of international match results.
 
-Built an ELO rating engine from scratch, trained an XGBoost multi-class classifier to output win/draw/loss probabilities for any matchup, then ran 1,000 Monte Carlo simulations through the full 48-team bracket.
+The pipeline has three parts: an ELO rating engine written from scratch, an XGBoost classifier that gives win/draw/loss probabilities for any matchup, and 1,000 Monte Carlo simulations of the full 48-team bracket. The predictions below were made on June 9, 2026, before the tournament started.
 
 ---
 
@@ -46,7 +46,7 @@ Built an ELO rating engine from scratch, trained an XGBoost multi-class classifi
 | Val size | 676 matches |
 | Test size | 1,199 matches |
 
-51% accuracy on a 3-class problem where the naive baseline (always predict home win) is ~46% — the model adds meaningful signal beyond just "home teams win more."
+51% accuracy on a 3-class problem where the naive baseline (always predict home win) is about 46%, so the model adds real signal beyond "home teams win more."
 
 **Features:** ELO difference, team ELO ratings, recent form (last 10 matches, points-per-game normalized to [0,1]), head-to-head win rate, neutral venue flag, confederation matchup encoding.
 
@@ -62,7 +62,7 @@ Built an ELO rating engine from scratch, trained an XGBoost multi-class classifi
 
 | Notebook | What it does |
 |----------|-------------|
-| `01_eda.ipynb` | Data exploration — match counts over time, goals, outcome distribution |
+| `01_eda.ipynb` | Data exploration: match counts over time, goals, outcome distribution |
 | `02_elo.ipynb` | ELO rating engine, ratings over time, current world leaderboard |
 | `03_features.ipynb` | Feature engineering, ELO–outcome correlation check |
 | `04_model.ipynb` | XGBoost training, log loss curves, confusion matrix, ROC, SHAP |
